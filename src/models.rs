@@ -69,6 +69,21 @@ pub struct PaginatedPullRequests {
     pub values: Option<Vec<PullRequest>>,
 }
 
+#[cfg(test)]
+impl PaginatedPullRequests {
+    /// Build a single-page result wrapping the given PRs, for tests.
+    pub(crate) fn from_values(values: Vec<PullRequest>) -> Self {
+        Self {
+            size: None,
+            page: None,
+            pagelen: None,
+            next: None,
+            previous: None,
+            values: Some(values),
+        }
+    }
+}
+
 impl From<ApiPaginatedPullrequests> for PaginatedPullRequests {
     fn from(api_paginated_pullrequests: ApiPaginatedPullrequests) -> Self {
         Self {

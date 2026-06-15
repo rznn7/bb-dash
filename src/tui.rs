@@ -2,7 +2,9 @@ use crate::components::account_connected::AccountConnectedComponent;
 use crate::components::app_title::AppTitleComponent;
 use crate::components::current_repo::CurrentRepoComponent;
 use crate::components::help_popup::HelpPopupComponent;
-use crate::components::my_pull_requests_tab::MyPullRequestsTabComponent;
+use crate::components::pull_requests_tab::{
+    PrFilter, PullRequestsTabComponent, build_pr_query,
+};
 use crate::components::{Component, KeyBinding, KeyEventResponse};
 use crate::models::Account;
 use crate::{bitbucket_client::BitbucketClient, bitbucket_repo::BitbucketRepo};
@@ -33,7 +35,7 @@ pub struct App {
     app_title_component: AppTitleComponent,
     account_component: AccountConnectedComponent,
     current_repo_component: CurrentRepoComponent,
-    my_pull_requests_component: MyPullRequestsTabComponent,
+    my_pull_requests_component: PullRequestsTabComponent,
     help_popup: Option<HelpPopupComponent>,
 }
 
@@ -53,10 +55,11 @@ impl App {
             app_title_component: AppTitleComponent::new(accent_color),
             account_component: AccountConnectedComponent::new(account),
             current_repo_component: CurrentRepoComponent::new(bitbucket_repo.clone()),
-            my_pull_requests_component: MyPullRequestsTabComponent::new(
+            my_pull_requests_component: PullRequestsTabComponent::new(
                 bitbucket_client.clone(),
                 bitbucket_repo.clone(),
-                user_uuid,
+                user_uuid.clone(),
+                build_pr_query(PrFilter::AuthoredByMe, &user_uuid),
             ),
             bitbucket_repo,
             bitbucket_client,

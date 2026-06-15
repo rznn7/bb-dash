@@ -21,6 +21,16 @@ impl BitbucketRepo {
         })
     }
 
+    /// Build a dummy repo for tests without shelling out to git.
+    #[cfg(test)]
+    pub(crate) fn for_test() -> Self {
+        Self {
+            workspace: String::from("test-workspace"),
+            slug: String::from("test-slug"),
+            path: PathBuf::from("/tmp/bb-dash-test"),
+        }
+    }
+
     pub fn workspace(&self) -> &str {
         &self.workspace
     }
